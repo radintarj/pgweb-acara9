@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Input Data Kecamatan</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #ffd6e8, #ffe0f0, #ffe8f5, #e0d7ff, #c3e4ff);
+            background-size: 400% 400%;
+            animation: gradientMove 10s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        @keyframes gradientMove {
+            0% {background-position: 0% 50%;}
+            50% {background-position: 100% 50%;}
+            100% {background-position: 0% 50%;}
+        }
+
+        form {
+            background-color: #fff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+            width: 320px;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        h2 {
+            text-align: center;
+            color: #d63384;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 6px rgba(255, 200, 230, 0.6);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #5a004b;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            margin-bottom: 15px;
+            border: 1px solid #f8b6d4;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+            background-color: #fff9fb;
+        }
+
+        input[type="text"]:focus {
+            border-color: #ff99cc;
+            box-shadow: 0 0 8px rgba(255, 153, 204, 0.4);
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            background: linear-gradient(45deg, #ff80bf, #ffb3d9, #ff99cc);
+            color: #fff;
+            padding: 10px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 8px rgba(255, 105, 180, 0.3);
+        }
+
+        input[type="submit"]:hover {
+            background: linear-gradient(45deg, #ff66b2, #ff99cc, #ffb3e6);
+            transform: scale(1.05);
+        }
+
+        #informasi {
+            text-align: center;
+            margin-top: 10px;
+            color: #d63384;
+            font-weight: 500;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #d63384;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+            color: #b0266c;
+        }
+    </style>
+</head>
+<body>
+    <form action="input.php" onsubmit="return validateForm()" method="post">
+        <h2>🌸 Form Input Data Kecamatan 🌈</h2>
+
+        <label for="kec">Kecamatan:</label>
+        <input type="text" id="kec" name="kecamatan" required>
+
+        <label for="long">Longitude:</label>
+        <input type="text" id="long" name="longitude" required>
+
+        <label for="lat">Latitude:</label>
+        <input type="text" id="lat" name="latitude" required>
+
+        <label for="luas">Luas:</label>
+        <input type="text" id="luas" name="luas" required>
+
+        <label for="jml_ppdk">Jumlah Penduduk:</label>
+        <input type="text" id="jml_ppdk" name="jumlah_penduduk" required>
+
+        <input type="submit" value="🌸 Submit">
+
+        <p id="informasi"></p>
+
+        <a href="../index.php" class="back-link">⬅️ Kembali ke Data</a>
+    </form>
+
+    <script>
+        function validateForm() {
+            let luas = document.getElementById("luas").value;
+            let text = "";
+
+            if (isNaN(luas) || luas < 1) {
+                text = "⚠️ Data luas harus berupa angka positif!";
+                document.getElementById("informasi").innerHTML = text;
+                event.preventDefault(); // hentikan submit
+                return false;
+            }
+            return true;
+        }
+    </script>
+</body>
+</html>
